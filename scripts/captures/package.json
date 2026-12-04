@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-captures",
+  "private": true,
+  "description": "Captures automatiques des sites en ligne pour les aperçus des projets du portfolio",
+  "scripts": {
+    "capture": "node capture.js",
+    "capture:force": "node capture.js --force"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

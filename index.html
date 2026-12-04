@@ -1,557 +1,204 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <script>
-    (function () {
-      var root = document.documentElement;
-      try {
-        var saved = localStorage.getItem("portfolio-theme");
-        if (saved === "light" || saved === "dark") root.dataset.theme = saved;
-      } catch (e) {}
-      root.classList.add("js");
-    })();
-  </script>
-  <title>Belange Sogadji — Cybersécurité & Développement web full stack</title>
-  <meta name="description" content="Portfolio de SOGADJI Belange Amègnon Steeve, étudiant en 4e année de Génie Informatique et Télécommunications à l'EPAC, développeur web full stack, passionné de cybersécurité et d'intelligence artificielle." />
-  <meta name="theme-color" content="#060609" />
-  <meta property="og:title" content="Belange Sogadji — Cybersécurité & Développement web full stack" />
-  <meta property="og:description" content="Étudiant en Génie Informatique et Télécommunications, développeur web full stack, passionné de cybersécurité et d'IA : projets, compétences et certifications." />
+  <title>Belange Sogadji — Développeur web full stack &amp; cybersécurité</title>
+  <meta name="description" content="Belange Sogadji, développeur web full stack formé à la cybersécurité : des sites et des applications fiables et sécurisés, de l'idée à la mise en ligne." />
+  <meta name="theme-color" content="#ebe2cf" />
+  <meta property="og:title" content="Belange Sogadji — Développeur web full stack &amp; cybersécurité" />
+  <meta property="og:description" content="Belange Sogadji, développeur web full stack formé à la cybersécurité : des sites et des applications fiables et sécurisés, de l'idée à la mise en ligne." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/profile/profile.jpg" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060609'/%3E%3Cpath d='M16 22l12 10-12 10M34 44h14' fill='none' stroke='%23ff2e55' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ebe2cf'/%3E%3Cpath d='M16 22l12 10-12 10M34 44h14' fill='none' stroke='%23d2361f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/art/melencolia.jpg" />
+  <script>try{if(sessionStorage.getItem("intro-vue"))document.documentElement.classList.add("intro-vue")}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
 </head>
 <body>
-  <a href="#main" class="btn btn-primary skip-link">Aller au contenu</a>
-  <div class="progress" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__count"><span id="count">000</span></div>
+    <div class="loader__msg mono">chargement du codex…</div>
+  </div>
+  <div class="loader__edge"></div>
+</div>
+<a href="#main" class="skip-link">Aller au contenu</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"><div class="frame__progress" id="progress"></div></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
-  <header class="nav" id="nav">
-    <div class="wrap">
-      <nav class="nav__bar" aria-label="Navigation principale">
-        <a href="#home" class="brand" aria-label="Belange Sogadji — accueil">
-          <span class="brand__mark" aria-hidden="true">&gt;_</span>
-          <span class="brand__word">Belange</span>
+<header class="top">
+  <a href="index.html" class="top__name">Belange Sogadji</a>
+  <span class="top__role mono">développeur web full stack · cybersécurité</span>
+  <span class="top__status mono"><i></i>dispo. stage</span>
+  <nav class="top__nav" aria-label="Navigation principale">
+    <a href="about.html">à propos,</a> <a href="skills.html">compétences,</a> <a href="projects.html">projets,</a> <a href="certifications.html">certifications,</a> <a href="contact.html">contact</a>
+  </nav>
+  <button type="button" class="menu-btn mono" aria-expanded="false" aria-controls="menu">menu</button>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="index.html" aria-current="page"><span>00</span>accueil</a>
+    <a href="about.html"><span>01</span>à propos</a>
+    <a href="skills.html"><span>02</span>compétences</a>
+    <a href="projects.html"><span>03</span>projets</a>
+    <a href="certifications.html"><span>04</span>certifications</a>
+    <a href="contact.html"><span>05</span>contact</a>
+  </nav>
+  <p class="mono">© 2026 Belange Sogadji</p>
+</div>
+
+<main id="main">
+  <section class="hero paper" id="home">
+    <div class="hero__artwrap" aria-hidden="true"><img class="hero__art" src="assets/art/melencolia.jpg" alt="" /></div>
+
+    <div class="hero__badge">
+      <svg class="hero__ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="circle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+        <text><textPath href="#circle" textLength="512" lengthAdjust="spacing">DÉVELOPPEUR FULL STACK · CYBERSÉCURITÉ · EPAC · </textPath></text>
+      </svg>
+      <img src="assets/profile/profile.jpg" alt="Portrait de Belange Sogadji" />
+      <div class="hand hero__note">salut, c'est moi
+        <svg viewBox="0 0 120 70" class="draw"><path d="M6 10 C 40 4, 80 18, 96 52 M84 44 L97 54 L100 38" /></svg>
+      </div>
+    </div>
+
+    <div class="hero__title">
+      <p class="serif-i hero__kicker" data-fade>bonjour, je suis</p>
+      <h1 class="hero__name" aria-label="Belange Sogadji">
+        <span class="line"><span class="split">BELANGE</span></span>
+        <span class="line"><span class="split">SOGADJI</span></span>
+      </h1>
+      <p class="hero__role">
+        <span class="line"><span class="split">DÉVELOPPEUR FULL STACK</span></span>
+        <span class="line"><span class="amp serif-i">&amp;</span><span class="split">CYBERSÉCURITÉ</span></span>
+      </p>
+    </div>
+
+    <div class="hero__side" data-fade>
+      <div class="sheet__bg"></div>
+      <p class="caps">Je conçois et développe des sites et des applications web complets, de l'idée à la mise en ligne. Formé à la cybersécurité, je les construis sûrs dès la première ligne de code.</p>
+      <div class="hero__ctas">
+        <a href="contact.html" class="pill-roll pill-roll--solid"><span data-t="Me contacter">Me contacter</span></a>
+        <a href="projects.html" class="pill-roll"><span data-t="Mes projets">Mes projets</span></a>
+      </div>
+    </div>
+
+    <div class="hero__scroll mono">(défiler)</div>
+    <div class="burn-edge burn-edge--bottom"></div>
+  </section>
+
+  <section class="char home-about">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <div class="label mono">(01) — en bref</div>
+    <p class="reveal-words">
+      Étudiant ingénieur à l'EPAC, je conçois des applications web
+      <span class="inline-img"><img src="assets/profile/profile.jpg" alt="" /></span>
+      de bout en bout&nbsp;: interface, API, base de données, mise en ligne. Ma formation en cybersécurité
+      me fait penser <em>sécurité dès la conception</em>, pour livrer des produits fiables qui protègent leurs utilisateurs.
+    </p>
+    <div class="stats">
+        <div class="stat"><b data-count="4">0</b><span class="mono">e année · GIT</span></div>
+        <div class="stat"><b data-count="5">0</b><span class="mono">certifications</span></div>
+        <div class="stat"><b data-count="10">0</b><span class="mono">langages &amp; outils</span></div>
+        <div class="stat"><b data-count="3">0</b><span class="mono">sites en production</span></div>
+      </div>
+    <a class="more-link" href="about.html">en savoir plus sur moi →</a>
+    <div class="burn-edge burn-edge--top-next"></div>
+  </section>
+
+  <section class="paper home-skills">
+    <div class="label mono">(02) — ce que j'utilise</div>
+    <div class="marquee marquee--fat" data-dir="-1">
+      <div class="marquee__track">
+        <span>PYTHON</span><i>✦</i><span class="hot">BURP SUITE</span><i>✦</i><span>NMAP</span><i>✦</i><span>WIRESHARK</span><i>✦</i><span class="hot">LARAVEL</span><i>✦</i><span>JAVA</span><i>✦</i><span>C / C++</span><i>✦</i>
+        <span>PYTHON</span><i>✦</i><span class="hot">BURP SUITE</span><i>✦</i><span>NMAP</span><i>✦</i><span>WIRESHARK</span><i>✦</i><span class="hot">LARAVEL</span><i>✦</i><span>JAVA</span><i>✦</i><span>C / C++</span><i>✦</i>
+      </div>
+    </div>
+    <div class="marquee marquee--line" data-dir="1">
+      <div class="marquee__track">
+        <span>LINUX</span><i>✦</i><span>PHP</span><i>✦</i><span>MATLAB</span><i>✦</i><span>MACHINE LEARNING</span><i>✦</i><span>OWASP</span><i>✦</i><span>RÉSEAUX</span><i>✦</i>
+        <span>LINUX</span><i>✦</i><span>PHP</span><i>✦</i><span>MATLAB</span><i>✦</i><span>MACHINE LEARNING</span><i>✦</i><span>OWASP</span><i>✦</i><span>RÉSEAUX</span><i>✦</i>
+      </div>
+    </div>
+    <a class="more-link" href="skills.html">toutes mes compétences →</a>
+    <div class="burn-edge"></div>
+  </section>
+
+  <section class="char work">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <div class="label mono">(03) — projets choisis</div>
+    <ul class="cases">
+      <li class="case" data-img="assets/projects/edu-benin/live-desktop.jpg">
+        <a href="projets/edu-benin.html">
+          <span class="case__n mono">01</span>
+          <span class="case__name">EduBénin</span>
+          <span class="case__meta mono">Laravel 12 · JWT · JavaScript · Tailwind<br><b class="live">● en ligne</b></span>
+          <span class="case__go serif-i">lire le projet →</span>
         </a>
+      </li>
+      <li class="case" data-img="assets/projects/egc/live-desktop.jpg">
+        <a href="projets/egc.html">
+          <span class="case__n mono">02</span>
+          <span class="case__name">Elite Génie Civil</span>
+          <span class="case__meta mono">React · Express · TypeScript · Postgres<br><b class="live">● en ligne</b></span>
+          <span class="case__go serif-i">lire le projet →</span>
+        </a>
+      </li>
+      <li class="case" data-img="assets/projects/hackticles/live-desktop.jpg">
+        <a href="projets/hackticles.html">
+          <span class="case__n mono">03</span>
+          <span class="case__name">Hackticles</span>
+          <span class="case__meta mono">Laravel 13 · Tailwind 4 · Postgres<br><b class="live">● en ligne</b></span>
+          <span class="case__go serif-i">lire le projet →</span>
+        </a>
+      </li>
+      <li class="case" data-img="assets/projects/chat-socket-epac/cover.webp">
+        <a href="projets/chat-socket-epac.html">
+          <span class="case__n mono">04</span>
+          <span class="case__name">Chat-Socket</span>
+          <span class="case__meta mono">Java 17 · JavaFX 21 · TLS · Maven<br>code source</span>
+          <span class="case__go serif-i">lire le projet →</span>
+        </a>
+      </li>
+    </ul>
+    <a class="more-link" href="projects.html">voir la page projets →</a>
+    <div class="burn-edge burn-edge--top-next"></div>
+  </section>
 
-        <div class="nav__links">
-          <a href="#home" class="nav__link" data-nav="home">Accueil</a>
-          <a href="#about" class="nav__link" data-nav="about">À propos</a>
-          <a href="#skills" class="nav__link" data-nav="skills">Compétences</a>
-          <a href="#projects" class="nav__link" data-nav="projects">Projets</a>
-          <a href="#certifications" class="nav__link" data-nav="certifications">Certifications</a>
-          <a href="#contact" class="nav__link" data-nav="contact">Contact</a>
-        </div>
-
-        <div class="nav__spacer"></div>
-
-        <div class="nav__actions">
-          <a href="https://hackticles.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm nav__blog">
-            Blog <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Basculer le thème">
-            <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
-            <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
-          </button>
-          <button type="button" id="menu-toggle" class="icon-btn nav__burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i>
-          </button>
-        </div>
+  <section class="contact paper home-cta">
+    <img class="contact__art" src="assets/art/melencolia.jpg" alt="" aria-hidden="true" loading="lazy" />
+    <h2 class="contact__title"><span class="line"><span class="split">ÉCRIVONS</span></span><span class="line"><span class="split">NOUS</span><span class="hand contact__wink">— je réponds vite</span></span></h2>
+    <div class="contact__side">
+      <p class="caps">Un site, une application, un stage&nbsp;?</p>
+      <a class="pill-roll pill-roll--solid" href="https://wa.me/2290195465665" target="_blank" rel="noopener noreferrer"><span data-t="WhatsApp →">WhatsApp →</span></a>
+      <a class="more-link" href="contact.html">toutes les façons de me joindre →</a>
+    </div>
+  </section>
+  <footer class="paper site-foot">
+    <div class="foot">
+      <nav class="socials" aria-label="Mes plateformes">
+        <a href="https://wa.me/2290195465665" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+        <a href="https://linkedin.com/in/belange-sogadji" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://github.com/Amegnon" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a href="https://hackticles.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Hackticles, mon blog" data-label="Hackticles" class="socials__img"><img src="assets/projects/hackticles.webp" alt="" /></a>
+        <a href="mailto:sogadjibelange@gmail.com" aria-label="E-mail" data-label="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
       </nav>
-    </div>
-
-    <div id="mobile-menu" class="mobile-menu" hidden>
-      <a href="#home" data-nav="home"><i class="fa-solid fa-house" aria-hidden="true"></i>Accueil</a>
-      <a href="#about" data-nav="about"><i class="fa-solid fa-user" aria-hidden="true"></i>À propos</a>
-      <a href="#skills" data-nav="skills"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Compétences</a>
-      <a href="#projects" data-nav="projects"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>Projets</a>
-      <a href="#certifications" data-nav="certifications"><i class="fa-solid fa-certificate" aria-hidden="true"></i>Certifications</a>
-      <a href="#contact" data-nav="contact"><i class="fa-solid fa-address-card" aria-hidden="true"></i>Contact</a>
-      <a href="https://hackticles.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Blog Hackticles</a>
-    </div>
-  </header>
-
-  <main id="main">
-    <!-- ============================ Hero ============================ -->
-    <section class="hero" id="home" data-section>
-      <div class="wrap hero__grid">
-        <div>
-          <span class="pill" data-reveal>
-            <span class="pill__dot">whoami</span>
-            Étudiant GIT · EPAC · Cotonou
-          </span>
-          <h1 class="hero__title" data-reveal style="--delay:.06s">Belange <span class="text-grad">Sogadji</span></h1>
-          <p class="hero__fullname" data-reveal style="--delay:.1s">SOGADJI Belange Amègnon Steeve</p>
-          <p class="hero__role" data-reveal style="--delay:.14s" aria-label="Étudiant en cybersécurité, développeur web full stack, passionné d'intelligence artificielle">
-            <span class="p" aria-hidden="true">&gt;</span>
-            <span aria-hidden="true"><span id="typed" data-words='["Étudiant en cybersécurité","Développeur web full stack","Passionné d&#39;intelligence artificielle","Participant CTF","Pentesting — niveau débutant"]'>Étudiant en cybersécurité</span><span class="caret"></span></span>
-          </p>
-          <p class="hero__sub" data-reveal style="--delay:.18s">
-            Étudiant en 4<sup>e</sup> année de Génie Informatique et Télécommunications et développeur web
-            full stack, passionné de cybersécurité et d'intelligence artificielle. Mon objectif : contribuer à des
-            infrastructures numériques plus résilientes et plus sûres.
-          </p>
-          <div class="hero__cta" data-reveal style="--delay:.22s">
-            <a href="#projects" class="btn btn-primary btn-lg">Voir mes projets <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-            <a href="#contact" class="btn btn-ghost btn-lg">Me contacter</a>
-          </div>
-          <div class="hero__stats" data-reveal style="--delay:.28s">
-            <div><div class="stat__n"><span data-count="4">4</span><sup>e</sup></div><div class="stat__l">année · GIT</div></div>
-            <div><div class="stat__n" data-count="5" id="stat-certs">5</div><div class="stat__l">certifications</div></div>
-            <div><div class="stat__n" data-count="9">9</div><div class="stat__l">outils &amp; langages</div></div>
-          </div>
-        </div>
-
-        <div class="stage" id="stage" data-reveal style="--delay:.1s">
-          <div class="stage__halo" aria-hidden="true"></div>
-          <div class="stage__ring" aria-hidden="true"></div>
-          <div class="stage__scene">
-            <figure class="deck-card deck-card--photo">
-              <img id="profile-photo" src="assets/profile/profile.jpg" alt="Photo de profil de SOGADJI Belange Amègnon Steeve" width="623" height="673" />
-              <figcaption><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Cotonou, Bénin</figcaption>
-            </figure>
-
-            <div class="deck-card deck-card--term" aria-hidden="true">
-              <div class="terminal__bar">
-                <span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span>
-                <span>~/belange</span>
-              </div>
-              <div class="terminal__body">
-                <div><span class="p">$</span> whoami</div>
-                <div class="dim">belange · GIT · EPAC</div>
-                <div><span class="p">$</span> cat focus.txt</div>
-                <div class="ok">cybersécurité</div>
-                <div class="ok">pentest · réseaux</div>
-              </div>
-            </div>
-
-            <div class="deck-card deck-card--id">
-              <div class="id-row"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>EPAC · 4<sup>e</sup> année</span></div>
-              <div class="id-row"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Orientation cybersécurité</span></div>
-              <div class="id-row"><i class="fa-solid fa-flag" aria-hidden="true"></i><span>World Wide CTF 2025</span></div>
-            </div>
-
-            <span class="orbit-tag" style="top:3%;left:-2%;--d:0s"><i class="fa-brands fa-python" aria-hidden="true"></i>Python</span>
-            <span class="orbit-tag" style="top:52%;left:-8%;--d:-1.5s"><i class="fa-solid fa-bug" aria-hidden="true"></i>Burp Suite</span>
-            <span class="orbit-tag" style="bottom:3%;left:8%;--d:-3s"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>Nmap</span>
-            <span class="orbit-tag orbit-tag--low" style="top:46%;right:-4%;--d:-4.5s"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Wireshark</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span class="marquee__item">Python</span>
-        <span class="marquee__item">Burp Suite</span>
-        <span class="marquee__item">Nmap</span>
-        <span class="marquee__item">Wireshark</span>
-        <span class="marquee__item">Linux CLI</span>
-        <span class="marquee__item">Analyse réseau</span>
-        <span class="marquee__item">Sécurité web</span>
-        <span class="marquee__item">CTF</span>
-        <span class="marquee__item">Machine Learning</span>
-        <span class="marquee__item">PHP / Laravel</span>
-        <span class="marquee__item">Java</span>
-        <span class="marquee__item">MATLAB</span>
-        <span class="marquee__item">C / C++</span>
-        <span class="marquee__item">Full stack</span>
-        <span class="marquee__item">IA</span>
-      </div>
-      <div class="marquee__track">
-        <span class="marquee__item">Python</span>
-        <span class="marquee__item">Burp Suite</span>
-        <span class="marquee__item">Nmap</span>
-        <span class="marquee__item">Wireshark</span>
-        <span class="marquee__item">Linux CLI</span>
-        <span class="marquee__item">Analyse réseau</span>
-        <span class="marquee__item">Sécurité web</span>
-        <span class="marquee__item">CTF</span>
-        <span class="marquee__item">Machine Learning</span>
-        <span class="marquee__item">PHP / Laravel</span>
-        <span class="marquee__item">Java</span>
-        <span class="marquee__item">MATLAB</span>
-        <span class="marquee__item">C / C++</span>
-        <span class="marquee__item">Full stack</span>
-        <span class="marquee__item">IA</span>
-      </div>
-    </div>
-
-    <!-- ========================== À propos ========================== -->
-    <section class="section" id="about" data-section>
-      <div class="wrap">
-        <header class="section-head">
-          <span class="kicker" data-reveal>cat a-propos.md</span>
-          <h2 class="section-title" data-reveal style="--delay:.05s">Une approche <span class="text-grad">pratique</span>, rigoureuse, orientée terrain.</h2>
-        </header>
-
-        <div class="about-grid">
-          <article class="panel panel-pad spotlight" data-reveal>
-            <div class="prose">
-              <p>
-                Je suis en <strong>4<sup>e</sup> année de Génie Informatique et Télécommunications</strong>. Mon ambition est de
-                devenir ingénieur spécialisé en cybersécurité, avec une approche pratique, rigoureuse et orientée terrain.
-              </p>
-              <p>
-                Je suis aussi <strong>développeur web full stack</strong> — mon blog Hackticles en est l'exemple — et
-                <strong>passionné d'intelligence artificielle</strong>.
-              </p>
-              <p>
-                Actuellement, je renforce mes bases en <strong>analyse réseau</strong>, en <strong>sécurité applicative web</strong> et en
-                <strong>automatisation de tests avec Python</strong>.
-              </p>
-              <p>
-                Je me considère débutant en pentesting, mais je travaille déjà sur des environnements de TP pour
-                structurer mes méthodes de reconnaissance, d'analyse et de reporting.
-              </p>
-            </div>
-            <div class="goal">
-              <span class="kicker">objectif</span>
-              <p>
-                Construire une base solide en sécurité offensive et défensive, progresser en pentesting
-                méthodique, et contribuer à des projets réels après des phases de laboratoire.
-              </p>
-            </div>
-          </article>
-
-          <aside class="panel panel-pad spotlight" data-reveal style="--delay:.1s">
-            <span class="kicker">formation</span>
-            <div class="timeline">
-              <article class="timeline__item">
-                <span class="timeline__when">4<sup>e</sup> année · en cours</span>
-                <h3>Génie Informatique et Télécommunications</h3>
-                <p>École Polytechnique d'Abomey-Calavi (EPAC)</p>
-              </article>
-              <article class="timeline__item">
-                <span class="timeline__when">2023</span>
-                <h3>Baccalauréat scientifique, série C</h3>
-                <p>Collège d'Enseignement Général 1 de Comè</p>
-              </article>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- ========================= Compétences ======================== -->
-    <section class="section" id="skills" data-section>
-      <div class="wrap">
-        <header class="section-head">
-          <span class="kicker" data-reveal>ls competences/</span>
-          <h2 class="section-title" data-reveal style="--delay:.05s">Ma <span class="text-grad">boîte à outils</span> actuelle.</h2>
-          <p class="section-sub" data-reveal style="--delay:.1s">Les outils que je pratique en laboratoire pour la sécurité, et les langages avec lesquels je développe.</p>
-        </header>
-
-        <div class="bento">
-          <article class="panel panel-pad spotlight skill" data-reveal>
-            <span class="skill__n" aria-hidden="true">01</span>
-            <span class="skill__icon"><i class="fa-brands fa-python" aria-hidden="true"></i></span>
-            <h3>Python</h3>
-            <p>Scripting sécurité, automatisation de scans et parsing de résultats.</p>
-            <code class="skill__cmd" aria-hidden="true">python3 scan.py --parse</code>
-          </article>
-          <article class="panel panel-pad spotlight skill" data-reveal style="--delay:.07s">
-            <span class="skill__n" aria-hidden="true">02</span>
-            <span class="skill__icon"><i class="fa-solid fa-bug" aria-hidden="true"></i></span>
-            <h3>Burp Suite</h3>
-            <p>Interception HTTP, répétition de requêtes et tests web de base.</p>
-            <code class="skill__cmd" aria-hidden="true">proxy → repeater → intruder</code>
-          </article>
-          <article class="panel panel-pad spotlight skill" data-reveal style="--delay:.14s">
-            <span class="skill__n" aria-hidden="true">03</span>
-            <span class="skill__icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span>
-            <h3>Nmap</h3>
-            <p>Reconnaissance active, détection de services et analyse d'exposition.</p>
-            <code class="skill__cmd" aria-hidden="true">nmap -sV -sC cible.lab</code>
-          </article>
-          <article class="panel panel-pad spotlight skill" data-reveal style="--delay:.21s">
-            <span class="skill__n" aria-hidden="true">04</span>
-            <span class="skill__icon"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></span>
-            <h3>Wireshark</h3>
-            <p>Inspection de paquets, filtres protocolaires et diagnostic de flux.</p>
-            <code class="skill__cmd" aria-hidden="true">tcp.port == 443 &amp;&amp; tls</code>
-          </article>
-        </div>
-
-        <h3 class="bento-title" data-reveal><span class="kicker">développement full stack &amp; langages</span></h3>
-        <div class="bento">
-          <article class="panel panel-pad spotlight skill" data-reveal>
-            <span class="skill__n" aria-hidden="true">05</span>
-            <span class="skill__icon"><i class="fa-brands fa-laravel" aria-hidden="true"></i></span>
-            <h3>PHP / Laravel</h3>
-            <p>Applications web complètes : routes, modèles, vues et administration. C'est la base de mon blog Hackticles.</p>
-            <code class="skill__cmd" aria-hidden="true">php artisan serve</code>
-          </article>
-          <article class="panel panel-pad spotlight skill" data-reveal style="--delay:.07s">
-            <span class="skill__n" aria-hidden="true">06</span>
-            <span class="skill__icon"><i class="fa-brands fa-java" aria-hidden="true"></i></span>
-            <h3>Java</h3>
-            <p>Programmation orientée objet et structuration d'applications.</p>
-            <code class="skill__cmd" aria-hidden="true">javac Main.java &amp;&amp; java Main</code>
-          </article>
-          <article class="panel panel-pad spotlight skill" data-reveal style="--delay:.14s">
-            <span class="skill__n" aria-hidden="true">07</span>
-            <span class="skill__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
-            <h3>MATLAB</h3>
-            <p>Calcul numérique, simulation et visualisation de données.</p>
-            <code class="skill__cmd" aria-hidden="true">plot(t, x); grid on</code>
-          </article>
-          <article class="panel panel-pad spotlight skill" data-reveal style="--delay:.21s">
-            <span class="skill__n" aria-hidden="true">08</span>
-            <span class="skill__icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
-            <h3>C / C++</h3>
-            <p>Programmation bas niveau, gestion de la mémoire et algorithmique.</p>
-            <code class="skill__cmd" aria-hidden="true">g++ -O2 main.cpp -o app</code>
-          </article>
-        </div>
-
-        <div class="learning" data-reveal>
-          <span class="kicker">en cours de renforcement</span>
-          <div class="chips">
-            <span class="chip">Analyse réseau</span>
-            <span class="chip">Sécurité applicative web</span>
-            <span class="chip">Automatisation Python</span>
-            <span class="chip">Reconnaissance &amp; reporting</span>
-            <span class="chip">Intelligence artificielle</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- =========================== Projets ========================== -->
-    <section class="section" id="projects" data-section>
-      <div class="wrap">
-        <header class="section-head">
-          <span class="kicker" data-reveal>ls projets/</span>
-          <h2 class="section-title" data-reveal style="--delay:.05s">Des projets qui <span class="text-grad">s'empilent</span>.</h2>
-          <p class="section-sub" data-reveal style="--delay:.1s">Un projet en ligne, et des scénarios de laboratoire imaginés pour structurer ma pratique — signalés « concept » tant qu'ils ne sont pas publiés.</p>
-        </header>
-
-        <div class="stack" id="stack">
-          <article class="stack__card" style="--i:0">
-            <div class="stack__inner spotlight">
-              <div class="stack__body">
-                <div class="stack__top"><span class="stack__n">01</span><span class="badge badge--ok">En ligne</span></div>
-                <h3 class="stack__title">Hackticles</h3>
-                <p class="stack__desc">Blog technique sur la cybersécurité, le développement et le DevOps : articles, tags, commentaires, favoris, newsletter et espace d'administration.</p>
-                <div class="stack__cta">
-                  <a href="https://hackticles.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visiter le site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </div>
-                <div class="chips"><span class="chip">Laravel</span><span class="chip">Tailwind CSS</span><span class="chip">Vite</span><span class="chip">Vercel</span></div>
-              </div>
-              <div class="stack__media"><img src="assets/projects/hackticles.webp" alt="Logo Hackticles : cadenas filaire néon rouge" width="720" height="720" loading="lazy" /></div>
-            </div>
-          </article>
-
-          <article class="stack__card" style="--i:1">
-            <div class="stack__inner spotlight">
-              <div class="stack__body">
-                <div class="stack__top"><span class="stack__n">02</span><span class="badge">Concept</span></div>
-                <h3 class="stack__title">Campus Surface Scanner</h3>
-                <p class="stack__desc">Plateforme de cartographie réseau avec notation de risques et priorités.</p>
-                <div class="chips"><span class="chip">Nmap</span><span class="chip">Python</span><span class="chip">Cartographie</span></div>
-              </div>
-              <div class="stack__media" aria-hidden="true"><i class="fa-solid fa-satellite-dish stack__glyph"></i></div>
-            </div>
-          </article>
-
-          <article class="stack__card" style="--i:2">
-            <div class="stack__inner spotlight">
-              <div class="stack__body">
-                <div class="stack__top"><span class="stack__n">03</span><span class="badge">Concept</span></div>
-                <h3 class="stack__title">Web App Audit Lite</h3>
-                <p class="stack__desc">Workflow de pentest web académique avec checklist OWASP Top 10.</p>
-                <div class="chips"><span class="chip">Burp Suite</span><span class="chip">OWASP Top 10</span><span class="chip">Reporting</span></div>
-              </div>
-              <div class="stack__media" aria-hidden="true"><i class="fa-solid fa-bug stack__glyph"></i></div>
-            </div>
-          </article>
-
-          <article class="stack__card" style="--i:3">
-            <div class="stack__inner spotlight">
-              <div class="stack__body">
-                <div class="stack__top"><span class="stack__n">04</span><span class="badge">Concept</span></div>
-                <h3 class="stack__title">Packet Insight Lab</h3>
-                <p class="stack__desc">Lab de détection d'anomalies réseau basé sur des captures et des signatures simples.</p>
-                <div class="chips"><span class="chip">Wireshark</span><span class="chip">Captures</span><span class="chip">Signatures</span></div>
-              </div>
-              <div class="stack__media" aria-hidden="true"><i class="fa-solid fa-wave-square stack__glyph"></i></div>
-            </div>
-          </article>
-
-          <article class="stack__card" style="--i:4">
-            <div class="stack__inner spotlight">
-              <div class="stack__body">
-                <div class="stack__top"><span class="stack__n">05</span><span class="badge">Concept</span></div>
-                <h3 class="stack__title">Auth Log Sentinel</h3>
-                <p class="stack__desc">Mini-outil Python pour la corrélation d'échecs d'authentification.</p>
-                <div class="chips"><span class="chip">Python</span><span class="chip">Logs</span><span class="chip">Corrélation</span></div>
-              </div>
-              <div class="stack__media" aria-hidden="true"><i class="fa-solid fa-user-lock stack__glyph"></i></div>
-            </div>
-          </article>
-
-          <article class="stack__card" style="--i:5">
-            <div class="stack__inner spotlight">
-              <div class="stack__body">
-                <div class="stack__top"><span class="stack__n">06</span><span class="badge">Concept</span></div>
-                <h3 class="stack__title">Threat Notes</h3>
-                <p class="stack__desc">Base de veille sécurité pour suivre les CVE et publier des fiches techniques.</p>
-                <div class="chips"><span class="chip">Veille</span><span class="chip">CVE</span><span class="chip">Fiches techniques</span></div>
-              </div>
-              <div class="stack__media" aria-hidden="true"><i class="fa-solid fa-newspaper stack__glyph"></i></div>
-            </div>
-          </article>
-
-          <article class="stack__card" style="--i:6">
-            <div class="stack__inner spotlight">
-              <div class="stack__body">
-                <div class="stack__top"><span class="stack__n">07</span><span class="badge">Concept</span></div>
-                <h3 class="stack__title">Blue Team Starter Kit</h3>
-                <p class="stack__desc">Collection de scripts d'audit local et de contrôles de hardening basique.</p>
-                <div class="chips"><span class="chip">Audit local</span><span class="chip">Hardening</span><span class="chip">Scripts</span></div>
-              </div>
-              <div class="stack__media" aria-hidden="true"><i class="fa-solid fa-shield-halved stack__glyph"></i></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- ======================= Certifications ======================= -->
-    <section class="section" id="certifications" data-section>
-      <div class="wrap">
-        <header class="section-head">
-          <span class="kicker" data-reveal>ls certifications/</span>
-          <h2 class="section-title" data-reveal style="--delay:.05s">Attestations &amp; <span class="text-grad">badges</span> obtenus.</h2>
-          <p class="fan-hint fan-hint--desktop" data-reveal style="--delay:.1s"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Survolez une carte pour la sortir du paquet, cliquez sur l'image pour l'agrandir.</p>
-          <p class="fan-hint fan-hint--mobile" data-reveal style="--delay:.1s"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Faites glisser pour parcourir, touchez l'image pour l'agrandir.</p>
-        </header>
-
-        <div id="certifications-grid" class="fan" data-reveal></div>
-      </div>
-    </section>
-
-    <!-- =========================== Contact ========================== -->
-    <section class="section" id="contact" data-section>
-      <div class="wrap">
-        <div class="contact" data-reveal>
-          <div>
-            <span class="kicker">ping belange</span>
-            <h2 class="contact__title">Un projet, un CTF, une idée ? <span class="text-grad">Écrivons-nous.</span></h2>
-            <p class="contact__sub">Le plus simple pour me joindre : un message WhatsApp. Je réponds volontiers autour de la cybersécurité, des réseaux et du développement.</p>
-            <div class="contact__cta">
-              <a href="https://wa.me/2290195465665" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Discuter sur WhatsApp</a>
-            </div>
-          </div>
-
-          <div class="contact__list">
-            <a class="contact-row contact-row--main" href="https://wa.me/2290195465665" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-              <span class="contact-row__text"><span class="contact-row__label">WhatsApp · contact principal</span>+229 0195465665</span>
-              <i class="fa-solid fa-arrow-up-right-from-square contact-row__end" aria-hidden="true"></i>
-            </a>
-            <a class="contact-row" href="https://www.linkedin.com/in/belange-sogadji" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-              <span class="contact-row__text"><span class="contact-row__label">LinkedIn</span>linkedin.com/in/belange-sogadji</span>
-              <i class="fa-solid fa-arrow-up-right-from-square contact-row__end" aria-hidden="true"></i>
-            </a>
-            <a class="contact-row" href="https://github.com/Amegnon" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-github" aria-hidden="true"></i>
-              <span class="contact-row__text"><span class="contact-row__label">GitHub</span>github.com/Amegnon</span>
-              <i class="fa-solid fa-arrow-up-right-from-square contact-row__end" aria-hidden="true"></i>
-            </a>
-            <a class="contact-row" href="mailto:sogadjibelange@gmail.com">
-              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-              <span class="contact-row__text"><span class="contact-row__label">E-mail</span>sogadjibelange@gmail.com</span>
-              <i class="fa-solid fa-arrow-right contact-row__end" aria-hidden="true"></i>
-            </a>
-            <div class="contact-row">
-              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-              <span class="contact-row__text"><span class="contact-row__label">Localisation</span>Cotonou, Bénin</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap">
-    <hr class="divider" />
-    <div class="footer">
-      <span>© <span id="year">2026</span> SOGADJI Belange Amègnon Steeve</span>
-      <div class="footer__links">
-        <a href="https://hackticles.vercel.app" target="_blank" rel="noopener noreferrer">Hackticles</a>
-        <a href="https://github.com/Amegnon" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/belange-sogadji" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
+      <span class="foot__sp"></span>
+      <span class="mono">© 2026 Belange Sogadji</span>
     </div>
   </footer>
-
-  <button type="button" id="scroll-top" class="icon-btn" aria-label="Retour en haut"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
-  <div class="toast" id="toast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span></span></div>
-
-  <script id="certifications-fallback-data" type="application/json">
-    {
-      "certifications": [
-        {
-          "title": "World Wide CTF 2025 - Participation",
-          "issuer": "World Wide Flags",
-          "year": "2025",
-          "description": "Participation au World Wide CTF 2025, compétition de hacking jeopardy-style du 26 au 28 juillet 2025.",
-          "image": "assets/certifications/World_wide_ctf_2025.png",
-          "image_alt": "Certificat World Wide CTF 2025"
-        },
-        {
-          "title": "Linux CLI Basics",
-          "issuer": "Cybrary",
-          "year": "2025",
-          "description": "Certification de formation continue (1 CEU/CPE) validant les bases de la ligne de commande Linux.",
-          "image": "assets/certifications/cybrary_linux.png",
-          "image_alt": "Certificat Linux CLI Basics - Cybrary",
-          "link": "https://app.cybrary.it/profile/EKOEll133?tab=cert-completion&cert=CC-81b26194-20e7-42f7-bb47-02aeeddda65a",
-          "link_label": "Voir certification"
-        },
-        {
-          "title": "Introduction to Cybersecurity",
-          "issuer": "Cisco Networking Academy",
-          "year": "2025",
-          "description": "Validation des fondamentaux de la cybersécurité : menaces, vulnérabilités, protection des systèmes et carrières en sécurité.",
-          "image": "assets/certifications/cisco_cybersecurity.png",
-          "image_alt": "Certificat Introduction to Cybersecurity - Cisco"
-        },
-        {
-          "title": "NASA Space Apps Challenge 2025 - Galactic Problem Solver",
-          "issuer": "NASA International Space Apps Challenge",
-          "year": "2025",
-          "description": "Reconnaissance pour participation remarquable au hackathon NASA Space Apps Challenge, octobre 2025.",
-          "image": "assets/certifications/nasa_space_apps.png",
-          "image_alt": "Certificat NASA Space Apps Challenge 2025"
-        },
-        {
-          "title": "Supervised Machine Learning: Regression and Classification",
-          "issuer": "DeepLearning.AI & Stanford University (via Coursera)",
-          "year": "2025",
-          "description": "Cours en machine learning supervisé couvrant la régression et la classification, dispensé par Andrew Ng.",
-          "image": "assets/certifications/machine_learning_coursera.png",
-          "image_alt": "Certificat Supervised ML - Stanford / DeepLearning.AI",
-          "link": "https://coursera.org/verify/JB66EA3EIB3N",
-          "link_label": "Voir certification"
-        }
-      ]
-    }
-  </script>
-  <script src="js/script.js?v=6"></script>
+</main>
+<div class="preview" id="preview" aria-hidden="true">
+  <div class="preview__bg"></div>
+  <div class="preview__body" id="preview-body"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

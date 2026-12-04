@@ -1,0 +1,53 @@
+# Met à jour chaque jour les aperçus des projets à partir des sites en ligne.
+# Si un site a changé, les nouvelles captures sont commitées et GitHub Pages republie le portfolio.
+name: Captures des sites en ligne
+
+on:
+  schedule:
+    - cron: "0 5 * * *"      # chaque jour à 05:00 UTC (06:00 à Cotonou)
+  workflow_dispatch:          # bouton « Run workflow » dans l'onglet Actions
+    inputs:
+      force:
+        description: "Refaire toutes les captures, même si rien n'a changé"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: captures
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer Playwright et Chromium
+        working-directory: scripts/captures
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Capturer les sites
+        working-directory: scripts/captures
+        run: node capture.js ${{ inputs.force && '--force' || '' }}
+
+      - name: Publier si quelque chose a changé
+        run: |
+          git add assets/projects
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mettre à jour les aperçus des sites en ligne"
+          git push

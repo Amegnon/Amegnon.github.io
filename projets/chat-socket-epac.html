@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chat-Socket — Belange Sogadji</title>
+  <meta name="description" content="Une messagerie client-serveur en Java, chiffrée par TLS, réalisée en binôme pour l&#x27;UE Programmation en langage Java." />
+  <meta name="theme-color" content="#ebe2cf" />
+  <meta property="og:title" content="Chat-Socket — Belange Sogadji" />
+  <meta property="og:description" content="Une messagerie client-serveur en Java, chiffrée par TLS, réalisée en binôme pour l&#x27;UE Programmation en langage Java." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="../assets/projects/chat-socket-epac/cover.webp" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ebe2cf'/%3E%3Cpath d='M16 22l12 10-12 10M34 44h14' fill='none' stroke='%23d2361f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css?v=12" />
+</head>
+<body data-root="../">
+<a href="#main" class="skip-link">Aller au contenu</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"><div class="frame__progress" id="progress"></div></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<header class="top">
+  <a href="../index.html" class="top__name">Belange Sogadji</a>
+  <span class="top__role mono">développeur web full stack · cybersécurité</span>
+  <span class="top__status mono"><i></i>dispo. stage</span>
+  <nav class="top__nav" aria-label="Navigation principale">
+    <a href="../about.html">à propos,</a> <a href="../skills.html">compétences,</a> <a href="../projects.html" aria-current="page">projets,</a> <a href="../certifications.html">certifications,</a> <a href="../contact.html">contact</a>
+  </nav>
+  <button type="button" class="menu-btn mono" aria-expanded="false" aria-controls="menu">menu</button>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="../index.html"><span>00</span>accueil</a>
+    <a href="../about.html"><span>01</span>à propos</a>
+    <a href="../skills.html"><span>02</span>compétences</a>
+    <a href="../projects.html" aria-current="page"><span>03</span>projets</a>
+    <a href="../certifications.html"><span>04</span>certifications</a>
+    <a href="../contact.html"><span>05</span>contact</a>
+  </nav>
+  <p class="mono">© 2026 Belange Sogadji</p>
+</div>
+
+<main id="main">
+  <section class="paper p-hero">
+    <a class="p-back mono" href="../projects.html" data-in>← tous les projets</a>
+    <p class="p-kicker mono" data-in>(04) — messagerie en java · Novembre 2026</p>
+    <h1 style="--len:11"><span class="line"><span class="split">Chat-Socket</span></span></h1>
+    <p class="p-lead" data-in>Une messagerie client-serveur en Java, chiffrée par TLS, réalisée en binôme pour l&#x27;UE Programmation en langage Java.</p>
+    <dl class="p-meta p-meta--3" data-in>
+      <div><dt class="mono">cadre</dt><dd>UE Programmation Java · EPAC</dd></div>
+      <div><dt class="mono">équipe</dt><dd>Binôme avec Powell FAGNON</dd></div>
+      <div><dt class="mono">code</dt><dd><a href="https://github.com/Powellfgn17/chat-socket-epac" target="_blank" rel="noopener noreferrer">GitHub ↗</a></dd></div>
+    </dl>
+    <div class="p-actions" data-in>
+      <a class="pill-roll pill-roll--solid" href="https://github.com/Powellfgn17/chat-socket-epac" target="_blank" rel="noopener noreferrer"><span data-t="Voir le code ↗">Voir le code ↗</span></a>
+    </div>
+    <div class="p-cover p-cover--slide">
+      <figure class="shot zoomable" data-caption="Une conversation entre deux clients Chat-Socket">
+        <div class="sheet__bg"></div>
+        <img src="../assets/projects/chat-socket-epac/cover.webp" alt="Une conversation entre deux clients Chat-Socket" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="paper p-sections">
+    <div class="p-section" data-reveal>
+      <div class="p-section__head"><span class="mono">(01)</span><h2>Le projet</h2></div>
+      <div class="p-text">
+        <p class="p-lead2">Nous sommes partis de <a href="https://github.com/sontx/chat-socket" target="_blank" rel="noopener noreferrer">chat-socket</a>, un projet open source de Tran Xuan Son, pour le moderniser et le sécuriser.</p>
+        <div class="p-chips"><span>Java 17</span><span>JavaFX</span><span>Sockets TCP</span><span>TLS</span><span>Maven</span><span>JUnit 5</span></div>
+      </div>
+    </div>
+    <div class="p-gallery">
+      <figure class="zoomable" data-caption="le serveur et ses logs" style="--r:-1.4deg">
+        <div class="sheet__bg"></div>
+        <img src="../assets/projects/chat-socket-epac/serveur.webp" alt="Chat-Socket — le serveur et ses logs" loading="lazy" />
+        <figcaption class="hand">le serveur et ses logs</figcaption>
+      </figure>
+      <figure class="zoomable" data-caption="l&#x27;écran de connexion" style="--r:1.2deg">
+        <div class="sheet__bg"></div>
+        <img src="../assets/projects/chat-socket-epac/connexion.webp" alt="Chat-Socket — l&#x27;écran de connexion" loading="lazy" />
+        <figcaption class="hand">l&#x27;écran de connexion</figcaption>
+      </figure>
+    </div>
+    <div class="burn-edge"></div>
+  </section>
+
+  <section class="char p-security">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <div class="p-section p-section--dark">
+      <div class="p-section__head" data-reveal><span class="mono">(02)</span><h2>Points <span class="serif-i">forts</span></h2></div>
+      <ul class="p-sec-list">
+        <li>Chaque connexion est chiffrée par TLS, avec épinglage du certificat du serveur.</li>
+        <li>Un protocole JSON en trames de taille bornée, à la place de la sérialisation Java.</li>
+        <li>Aucune requête acceptée avant l&#x27;authentification.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="char p-next">
+    <a href="edu-benin.html" class="p-next__link">
+      <span class="mono">projet suivant →</span>
+      <span class="p-next__name" style="--len:8"><span class="line"><span class="split">EduBénin</span></span></span>
+      <span class="serif-i p-next__kicker">plateforme pédagogique</span>
+    </a>
+    <div class="burn-edge burn-edge--top-next"></div>
+  </section>
+  <footer class="paper site-foot">
+    <div class="foot">
+      <nav class="socials" aria-label="Mes plateformes">
+        <a href="https://wa.me/2290195465665" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+        <a href="https://linkedin.com/in/belange-sogadji" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://github.com/Amegnon" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a href="https://hackticles.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Hackticles, mon blog" data-label="Hackticles" class="socials__img"><img src="../assets/projects/hackticles.webp" alt="" /></a>
+        <a href="mailto:sogadjibelange@gmail.com" aria-label="E-mail" data-label="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+      </nav>
+      <span class="foot__sp"></span>
+      <span class="mono">© 2026 Belange Sogadji</span>
+    </div>
+  </footer>
+</main>
+<dialog class="lightbox" id="lightbox" aria-label="Document agrandi">
+  <div class="lightbox__sheet">
+    <div class="sheet__bg"></div>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox__bar">
+      <span class="lightbox__title" id="lightbox-title"></span>
+      <button type="button" class="lightbox__close mono" id="lightbox-close">fermer ✕</button>
+    </div>
+  </div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="../js/main.js?v=11"></script>
+</body>
+</html>
