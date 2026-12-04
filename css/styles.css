@@ -373,6 +373,8 @@ a.shot:hover { rotate: 0deg; }
 .site-foot { padding: 12vh var(--pad) 3rem; }
 .section-pad .protocol { padding: 0; margin-top: 6vh; }
 .home-cta { min-height: 92svh; }
+.home-certs { padding: 18vh var(--pad) 8vh; }
+.home-certs .certs__head .label { display: block; }
 .contact-page .p-kicker { margin-bottom: 1.5rem; }
 .page-intro { padding-bottom: 8vh; }
 .skills-marquee { padding: 0 0 2vh; }

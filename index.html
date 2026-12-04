@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=12" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -136,7 +136,7 @@
       <li class="case" data-img="assets/projects/edu-benin/live-desktop.jpg">
         <a href="projets/edu-benin.html">
           <span class="case__n mono">01</span>
-          <span class="case__name">EduBénin</span>
+          <span class="case__name">EduBenin</span>
           <span class="case__meta mono">Laravel 12 · JWT · JavaScript · Tailwind<br><b class="live">● en ligne</b></span>
           <span class="case__go serif-i">lire le projet →</span>
         </a>
@@ -144,7 +144,7 @@
       <li class="case" data-img="assets/projects/egc/live-desktop.jpg">
         <a href="projets/egc.html">
           <span class="case__n mono">02</span>
-          <span class="case__name">Elite Génie Civil</span>
+          <span class="case__name">Elite Genie Civil</span>
           <span class="case__meta mono">React · Express · TypeScript · Postgres<br><b class="live">● en ligne</b></span>
           <span class="case__go serif-i">lire le projet →</span>
         </a>
@@ -170,6 +170,28 @@
     <div class="burn-edge burn-edge--top-next"></div>
   </section>
 
+  <section class="paper certs home-certs">
+    <div class="certs__head">
+      <div>
+        <div class="label mono">(04) — certifications</div>
+        <h2 class="big">Ce que j'ai<br><span class="serif-i">déjà</span> obtenu</h2>
+      </div>
+      <div class="certs__count"><b>05</b><span class="mono">certifications<br>&amp; attestations</span></div>
+    </div>
+    <table class="table">
+      <caption class="sr-only">Certifications et attestations — cliquez sur une ligne pour voir le document</caption>
+      <thead><tr><th class="mono">certification</th><th class="mono">organisme</th><th class="mono">année</th></tr></thead>
+      <tbody>
+        <tr data-img="assets/certifications/World_wide_ctf_2025.png" data-title="World Wide CTF 2025" tabindex="0"><td>World Wide CTF 2025</td><td>World Wide Flags</td><td class="mono">2025</td></tr>
+        <tr data-img="assets/certifications/nasa_space_apps.png" data-title="Galactic Problem Solver" tabindex="0"><td>Galactic Problem Solver</td><td>NASA Space Apps Challenge</td><td class="mono">2025</td></tr>
+        <tr data-img="assets/certifications/machine_learning_coursera.png" data-title="Supervised Machine Learning" data-link="https://coursera.org/verify/JB66EA3EIB3N" tabindex="0"><td>Supervised Machine Learning</td><td>DeepLearning.AI &amp; Stanford</td><td class="mono">2025</td></tr>
+        <tr data-img="assets/certifications/cisco_cybersecurity.png" data-title="Introduction to Cybersecurity" tabindex="0"><td>Introduction to Cybersecurity</td><td>Cisco Networking Academy</td><td class="mono">2025</td></tr>
+        <tr data-img="assets/certifications/cybrary_linux.png" data-title="Linux CLI Basics" data-link="https://app.cybrary.it/profile/EKOEll133?tab=cert-completion&amp;cert=CC-81b26194-20e7-42f7-bb47-02aeeddda65a" tabindex="0"><td>Linux CLI Basics</td><td>Cybrary</td><td class="mono">2025</td></tr>
+      </tbody>
+    </table>
+    <a class="more-link" href="certifications.html">voir la page certifications →</a>
+  </section>
+
   <section class="contact paper home-cta">
     <img class="contact__art" src="assets/art/melencolia.jpg" alt="" aria-hidden="true" loading="lazy" />
     <h2 class="contact__title"><span class="line"><span class="split">ÉCRIVONS</span></span><span class="line"><span class="split">NOUS</span><span class="hand contact__wink">— je réponds vite</span></span></h2>
@@ -193,12 +215,23 @@
     </div>
   </footer>
 </main>
+<dialog class="lightbox" id="lightbox" aria-label="Document agrandi">
+  <div class="lightbox__sheet">
+    <div class="sheet__bg"></div>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox__bar">
+      <span class="lightbox__title" id="lightbox-title"></span>
+      <a class="lightbox__link mono" id="lightbox-link" href="https://github.com/Amegnon" target="_blank" rel="noopener noreferrer" hidden>vérifier ↗</a>
+      <button type="button" class="lightbox__close mono" id="lightbox-close">fermer ✕</button>
+    </div>
+  </div>
+</dialog>
 <div class="preview" id="preview" aria-hidden="true">
   <div class="preview__bg"></div>
   <div class="preview__body" id="preview-body"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=11"></script>
+<script src="js/main.js?v=14"></script>
 </body>
 </html>

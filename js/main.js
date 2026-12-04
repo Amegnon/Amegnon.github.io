@@ -75,14 +75,20 @@
   }
 
   /* ---------- En-tête clair sur les sections sombres ---------- */
+  // On regarde directement quelle section se trouve sous l'en-tête (à 40 px du haut).
   const darks = $$(".char");
-  if (darks.length && "IntersectionObserver" in window) {
-    const over = new Set();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? over.add(e.target) : over.delete(e.target)));
-      document.body.classList.toggle("on-dark", over.size > 0);
-    }, { rootMargin: "0px 0px -93% 0px" });
-    darks.forEach((d) => io.observe(d));
+  if (darks.length) {
+    let pending = false;
+    const check = () => {
+      pending = false;
+      const y = 40;
+      const dark = darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+      document.body.classList.toggle("on-dark", dark);
+    };
+    const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(check); } };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    check();
   }
 
   /* ---------- Intro (accueil) ---------- */
